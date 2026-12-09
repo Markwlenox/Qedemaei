@@ -26,6 +26,72 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="story.css">
+<link rel="preload" href="media/atlantis-seal.svg" as="image" type="image/svg+xml">
+<script>
+  // Splash: only when scripts run, so the page is never stuck behind it.
+  document.documentElement.classList.add('splash');
+</script>
+<style>
+  /* ---- Splash: the mark of Atlantis on its field, then it closes to the centre ---- */
+
+  #splash { display: none; }
+
+  html.splash body { overflow: hidden; }
+
+  html.splash #splash,
+  #splash.closing {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(70% 70% at 50% 50%, #1b3263 0%, #14284B 55%, #0d1c38 100%);
+    clip-path: circle(75% at 50% 50%);   /* 75% of the box diagonal covers every corner */
+    cursor: pointer;
+  }
+
+  #splash img {
+    width: min(62vmin, 26rem);
+    height: auto;
+    filter: drop-shadow(0 0 2.2rem rgba(201,162,39,0.28));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #splash img {
+      animation: seal-rise 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+  }
+
+  @keyframes seal-rise {
+    from { opacity: 0; transform: scale(0.9) rotate(-25deg); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* The collapse: the field closes to a point and the seal turns down into it */
+  #splash.closing {
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+  }
+  #splash.closing img {
+    animation: seal-sink 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  @keyframes seal-sink {
+    from { opacity: 1;   transform: none; }
+    to   { opacity: 0.4; transform: scale(0) rotate(160deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #splash.closing { clip-path: none; opacity: 0; transition: opacity 0.6s ease; }
+    #splash.closing img { animation: none; }
+  }
+
+  /* Hold the page's own reveal until the splash starts to close */
+  html.splash .wordmark, html.splash .byline,
+  html.splash .volume,   html.splash .status { animation-play-state: paused; }
+</style>
 <style>
   :root {
     --abyss:   #0b1f26;
@@ -226,6 +292,30 @@
 </style>
 </head>
 <body id="top">
+<div id="splash" aria-hidden="true">
+  <img src="media/atlantis-seal.svg" alt="" width="600" height="600">
+</div>
+<script>
+  // Show the seal for three seconds, then close the field to the centre.
+  (function () {
+    var splash = document.getElementById('splash');
+    var done = false;
+    function close() {
+      if (done) return;
+      done = true;
+      splash.classList.add('closing');
+      document.documentElement.classList.remove('splash');
+      var remove = function () { if (splash.parentNode) splash.parentNode.removeChild(splash); };
+      splash.addEventListener('transitionend', function (e) {
+        if (e.target === splash) remove();
+      });
+      setTimeout(remove, 1400);   // in case transitionend never fires
+    }
+    setTimeout(close, 3000);
+    splash.addEventListener('click', close);           // a tap skips it
+    document.addEventListener('keydown', close, { once: true });
+  })();
+</script>
 <main>
 <header class="hero">
 <div class="hero-inner">
