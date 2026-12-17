@@ -258,6 +258,18 @@
   }
   .buy:hover, .buy:focus-visible { background: var(--bronze); color: var(--abyss); }
 
+  /* Release dates: same shape as the Amazon button, but quieter and not a link */
+  .release {
+    display: inline-block;
+    margin-top: 0.55rem;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    border: 1px solid rgba(143,163,159,0.35);
+  }
+
   .numeral {
     display: block;
     font-size: 0.78rem;
@@ -279,12 +291,17 @@
 
   .status {
     margin: clamp(3.25rem, 9vw, 5rem) 0 0;
-    font-size: clamp(1.15rem, 3.4vw, 1.6rem);
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
     font-weight: 300;
-    letter-spacing: 0.16em;
-    text-indent: 0.16em;
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
+    line-height: 1.5;
+    max-width: 42ch;
+    margin-left: auto;
+    margin-right: auto;
     color: var(--patina);
   }
+  .status .series { color: var(--stone); font-style: italic; }
 
   /* ---- One orchestrated page-load reveal ---- */
 
@@ -369,6 +386,7 @@
       <figcaption>
         <span class="numeral">II</span>
         <span class="book-title">Power</span>
+        <span class="release">March 2027</span>
       </figcaption>
     </figure>
 
@@ -380,6 +398,7 @@
       <figcaption>
         <span class="numeral">III</span>
         <span class="book-title">Emergence</span>
+        <span class="release">May 2027</span>
       </figcaption>
     </figure>
 
@@ -391,11 +410,12 @@
       <figcaption>
         <span class="numeral">IV</span>
         <span class="book-title">Confluence</span>
+        <span class="release">July 2027</span>
       </figcaption>
     </figure>
   </section>
 
-  <p class="status">Coming Soon&hellip;</p>
+  <p class="status">Coming in December 2027 the spinoff series <span class="series">Mira</span> - The backstory of one of Atlantis&rsquo; greatest sea captains.</p>
 
   <a class="enter-cue" href="#opener">Enter the Chronicles<span class="chev" aria-hidden="true"></span></a>
 </div>
